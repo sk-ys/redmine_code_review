@@ -29,6 +29,11 @@ module CodeReviewIssuePatch
 end
 
 module IssueInstanceMethodsCodeReview
+  def project_id=(value)
+    super(value)
+    # Sync project_id to associated CodeReview when issue is moved to another project
+    code_review&.update(project_id: value)
+  end
 end
 
 Issue.include CodeReviewIssuePatch
