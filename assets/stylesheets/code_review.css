@@ -86,7 +86,7 @@ table.filecontent th.line-num img{
     background-repeat: no-repeat;
 }
 
-.icon-settings {
+.icon-settings:not(:has(svg)) {
     background-image: url(../../../images/changeset.png);
     background-repeat: no-repeat;
 }
